@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دردشة مع هدايا وكوينز</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root">
+    <div id="auth-popup" class="popup">
+      <div class="popup-content">
+        <h3>التسجيل / تسجيل الدخول</h3>
+        <input id="nick" placeholder="الاسم المستعار">
+        <input id="email" placeholder="الايميل">
+        <input id="password" placeholder="كلمة المرور" type="password">
+        <div style="display:flex;gap:8px">
+          <button id="btn-register">تسجيل</button>
+          <button id="btn-login">دخول</button>
+          <button id="btn-admin-login">دخول ادمن</button>
+        </div>
+        <div id="auth-error" style="color:red;margin-top:5px;"></div>
+      </div>
+    </div>
+
+    <div id="chat" style="display:none">
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <input id="message-input" placeholder="اكتب رسالة...">
+        <button id="btn-send">ارسال</button>
+        <button id="btn-gift">🎁</button>
+        <button id="btn-logout">خروج</button>
+        <button id="btn-admin-panel" style="display:none">⚙️</button>
+      </div>
+    </div>
+
+    <a id="tg-float" class="tg-float" href="https://t.me/H92TZ" target="_blank">💰</a>
+  </div>
+
+  <div id="gift-modal" class="popup" style="display:none">
+    <div class="popup-content">
+      <h3>ارسال هدية</h3>
+      <select id="gift-type">
+        <option value="rose">🌹 وردة (5 كوينز)</option>
+        <option value="heart">❤️ قلب (10 كوينز)</option>
+      </select>
+      <input id="gift-to" placeholder="اسم المستلم (اللقب)">
+      <button id="btn-send-gift">ارسال هدية</button>
+      <button id="btn-close-gift">اغلاق</button>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="popup" style="display:none">
+    <div class="popup-content">
+      <h3>لوحة الادمن</h3>
+      <input id="bg-color" type="color" value="#0f0f12">
+      <button id="btn-change-bg">تغيير الخلفية</button>
+      <hr>
+      <input id="coin-nick" placeholder="اسم العضو">
+      <input id="coin-amount" placeholder="كمية الكوينز" type="number">
+      <button id="btn-add-coins">اضافة كوينز</button>
+      <button id="btn-close-admin">اغلاق</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
